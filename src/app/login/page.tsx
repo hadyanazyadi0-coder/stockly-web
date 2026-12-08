@@ -3,11 +3,13 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { Eye, EyeOff } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -36,12 +38,6 @@ export default function LoginPage() {
       setError('Terjadi gangguan koneksi. Silakan coba lagi.');
       setLoading(false);
     }
-  };
-
-  const setBuSiti = () => {
-    setEmail('siti@tokomakmur.id');
-    setPassword('siti1234');
-    setError('');
   };
 
   return (
@@ -94,14 +90,24 @@ export default function LoginPage() {
                   Lupa kata sandi?
                 </Link>
               </div>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-sm text-slate-900 placeholder-slate-400"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-sm text-slate-900 placeholder-slate-400"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 transition-colors"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
 
             <button
@@ -113,19 +119,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Login Bu Siti */}
-          <div className="mt-6 pt-5 border-t border-slate-200">
-            <button
-              type="button"
-              onClick={setBuSiti}
-              className="w-full py-2.5 px-3 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/50 hover:bg-emerald-100/60 text-emerald-800 text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
-            >
-              <span>👩‍💼</span>
-              <span>Gunakan Akun Contoh: <strong>Bu Siti (Toko Makmur)</strong></span>
-            </button>
-          </div>
-
-          <div className="mt-5 text-center text-xs text-slate-600">
+          <div className="mt-6 pt-5 border-t border-slate-100 text-center text-xs text-slate-600">
             Belum punya akun pengelola toko?{' '}
             <Link
               href="/register"
